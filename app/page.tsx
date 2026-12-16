@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Github, Instagram, Mail, Smartphone, Globe2, BrainCircuit, Code2, Layers3, Sparkles, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Smartphone, Globe2, BrainCircuit, Code2, Layers3, Sparkles, Play } from "lucide-react";
 
 const skills = [
   { title: "Frontend Development", icon: Globe2, items: ["HTML & CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"], detail: "I build responsive interfaces with clear structure, reusable components and thoughtful interactions. My focus is on making digital products feel fast, intuitive and consistent across screen sizes." },
@@ -28,18 +28,16 @@ export default function Home() {
   const [activeStep, setActiveStep] = useState<number | null>(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [intro, setIntro] = useState(false);
-  const [introSeen, setIntroSeen] = useState(true);
 
   useEffect(() => {
     const seen = sessionStorage.getItem("sharib-intro-seen");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!seen && !reduced) { setIntroSeen(false); setIntro(true); }
+    if (!seen && !reduced) { setIntro(true); }
   }, []);
 
   const finishIntro = () => {
     sessionStorage.setItem("sharib-intro-seen", "1");
     setIntro(false);
-    setIntroSeen(true);
   };
 
   const links = ["About", "Expertise", "Selected Work", "Process", "Services", "Contact"];
@@ -57,7 +55,7 @@ export default function Home() {
         <a className="wordmark" href="#top" onClick={e=>{e.preventDefault();go("top")}}>THE SHARIB<span>®</span></a>
         <span className="header-note">DIGITAL CREATOR / DEVELOPER</span>
         <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>{links.map(l=><button key={l} onClick={()=>go(l.toLowerCase().replaceAll(" ","-"))}>{l}</button>)}<button className="nav-contact" onClick={()=>go("contact")}>LET’S TALK <ArrowUpRight size={14}/></button></nav>
+        <nav className={menuOpen ? "nav-links open" : "nav-links"}>{links.map(l=><button key={l} onClick={()=>go(l==="Selected Work"?"work":l.toLowerCase().replaceAll(" ","-"))}>{l}</button>)}<button className="nav-contact" onClick={()=>go("contact")}>LET’S TALK <ArrowUpRight size={14}/></button></nav>
       </header>
 
       <section className="hero section-wrap" id="top">
@@ -83,7 +81,7 @@ export default function Home() {
 
       <section className="contact-section section-wrap" id="contact"><div className="section-label"><span>06 / CONTACT</span><span>HAVE SOMETHING IN MIND?</span></div><div className="contact-main"><p className="eyebrow">LET’S MAKE SOMETHING MEANINGFUL</p><h2>Have an idea?<br/><em>Let’s build it.</em></h2><a className="contact-email" href="mailto:msharib2025@gmail.com">msharib2025@gmail.com <ArrowUpRight/></a></div><div className="contact-details"><div><span>EMAIL</span><a href="mailto:msharib2025@gmail.com">msharib2025@gmail.com</a></div><div><span>PHONE / WHATSAPP</span><a href="tel:+923102930753">+92 310 2930753</a></div><div><span>SOCIAL</span><a href="https://www.instagram.com/msharib2025/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a><a href="https://www.tiktok.com/@mrsharib3" target="_blank" rel="noreferrer">TikTok <ArrowUpRight size={13}/></a></div></div></section>
 
-      <footer className="site-footer"><a className="wordmark" href="#top">THE SHARIB<span>®</span></a><span>BEYOND THE CODE.</span><span>© 2026 THE SHARIB. ALL RIGHTS RESERVED.</span><button onClick={()=>{setIntro(true);setIntroSeen(false)}}><Play size={13}/> REPLAY INTRO</button><button onClick={()=>go("top")}>BACK TO TOP ↑</button></footer>
+      <footer className="site-footer"><a className="wordmark" href="#top">THE SHARIB<span>®</span></a><span>BEYOND THE CODE.</span><span>© 2026 THE SHARIB. ALL RIGHTS RESERVED.</span><button onClick={()=>setIntro(true)}><Play size={13}/> REPLAY INTRO</button><button onClick={()=>go("top")}>BACK TO TOP ↑</button></footer>
     </main>
   );
 }
